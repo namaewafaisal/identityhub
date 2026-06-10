@@ -3,7 +3,7 @@ spring:
     name: identity-system
 
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/identityhub}
+    url: ${DB_URL_ID:jdbc:postgresql://localhost:5432/identityhub}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:postgres}
 

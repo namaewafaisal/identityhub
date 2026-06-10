@@ -1,7 +1,7 @@
 package com.studentid.identity_system;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -10,6 +10,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
@@ -31,33 +32,20 @@ public class StudentProfile {
     private String registerNumber;
 
     private String fullName;
-
-    private LocalDate dateOfBirth;
-
-    private String gender;
-
     private String department;
-
     private Integer year;
-
     private String section;
-
-    private String batch;
-
-    private String phoneNumber;
-
-    private String personalEmail;
+    private String trainingBatch;
 
     private LocalDateTime createdAt;
-
     private LocalDateTime updatedAt;
 
     @OneToOne
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
-    @OneToOne(mappedBy = "profile", cascade = CascadeType.ALL)
-    private StudentHandle handle;
+    @OneToMany(mappedBy = "profile", cascade = CascadeType.ALL)
+    private List<StudentHandle> handles;
 
     @PrePersist
     public void prePersist() {

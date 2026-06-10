@@ -23,6 +23,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import com.studentid.identity_system.dto.DashboardRequest;
 import com.studentid.identity_system.dto.ExportRequest;
 import com.studentid.identity_system.dto.ProfileRequest;
 import com.studentid.identity_system.dto.ProfileResponse;
@@ -85,10 +86,10 @@ public class ProfileService {
 
         // check if profile already exists
         if (profileRepository.findByUserId(user.getId()).isPresent()) {
-            throw new ResourceAlreadyExistsException("Profile already exists");
+            throw new AlreadyExistsException("Profile already exists");
         }
         if (profileRepository.existsByRegisterNumber(request.getRegisterNumber())) {
-            throw new ResourceAlreadyExistsException("Register Number already exists");
+            throw new AlreadyExistsException("Register Number already exists");
     }
 
         StudentProfile profile = mapper.toEntity(request);
@@ -250,5 +251,36 @@ public class ProfileService {
         } catch (Exception e) {
             throw new RuntimeException("Failed to export Excel");
         }
+    }
+
+    private Pageable createPageable(int page, int size, String sortBy, String direction) {
+
+        int maxSize = 100;
+
+        // fix invalid inputs
+        page = Math.max(page, 0);
+        size = Math.min(size <= 0 ? 30 : size, maxSize);
+
+        // default sort field
+        String sortField = (sortBy == null || sortBy.isBlank())
+                ? "problemsSolved"
+                : sortBy;
+
+        // direction
+        Sort sort = direction.equalsIgnoreCase("asc")
+                ? Sort.by(sortField).ascending()
+                : Sort.by(sortField).descending();
+
+        return PageRequest.of(page, size, sort);
+    }
+
+    public Page<DashboardResponse> getDashboard(
+        DashboardRequest request,
+        int page,
+        int size,
+        String sortBy,
+        String direction
+    ) {
+
     }
 }

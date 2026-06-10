@@ -6,21 +6,28 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
+import com.studentid.identity_system.dto.DashboardRequest;
+import com.studentid.identity_system.dto.ErrorResponse;
 import com.studentid.identity_system.dto.ExportRequest;
 import com.studentid.identity_system.dto.ProfileRequest;
 import com.studentid.identity_system.dto.ProfileResponse;
 import com.studentid.identity_system.dto.UpdateProfileRequest;
-import com.studentid.identity_system.dto.ErrorResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.responses.*;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -227,5 +234,18 @@ public class ProfileController {
                 .ok()
                 .headers(headers)
                 .body(excel);
+    }
+
+    @PostMapping("/dashboard")
+    public Page<DashboardResponse> getDashboard(
+            @Valid @RequestBody DashboardRequest request,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "30") int size,
+            @RequestParam(required = false) String sortBy,
+            @RequestParam(defaultValue = "desc") String direction
+    ) {
+        return profileService.getDashboard(
+                request, page, size, sortBy, direction
+        );
     }
 }
